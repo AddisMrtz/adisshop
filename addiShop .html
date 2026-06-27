@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>addiShop — Moda para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige: #f5f0e8;
+    --beige-dark: #ede6d8;
+    --beige-darker: #d9cebc;
+    --red: #c0392b;
+    --red-dark: #96281b;
+    --red-light: #e74c3c;
+    --red-faint: #fdf0ee;
+    --text-dark: #2a1f1a;
+    --text-mid: #5a4a3f;
+    --text-light: #8a7060;
+    --white: #fffcf8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--beige);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--white);
+    border-bottom: 2px solid var(--red);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: var(--red);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--text-dark); }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    color: var(--text-mid); letter-spacing: 0.5px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--red); }
+  .nav-cta {
+    background: var(--red); color: white;
+    border: none; padding: 0.55rem 1.3rem;
+    border-radius: 2px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    letter-spacing: 0.5px; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--red-dark); }
+
+  /* HERO */
+  .hero {
+    background: var(--white);
+    min-height: 520px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4rem 4rem 4rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 48%;
+    background: var(--beige);
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--red-faint); color: var(--red);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 0.35rem 0.9rem;
+    border-radius: 2px; margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.4rem; font-weight: 700; line-height: 1.1;
+    color: var(--text-dark); margin-bottom: 1.2rem;
+  }
+  .hero h1 em { color: var(--red); font-style: normal; }
+  .hero p {
+    font-size: 1.05rem; color: var(--text-mid); line-height: 1.7;
+    max-width: 420px; margin-bottom: 2rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--red); color: white;
+    padding: 0.85rem 2rem; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    cursor: pointer; letter-spacing: 0.3px; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
+  .btn-secondary {
+    color: var(--red); font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; letter-spacing: 0.3px;
+    border-bottom: 1px solid var(--red); padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--red-dark); }
+  .hero-image-area {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-graphic {
+    width: 340px; height: 380px;
+    background: var(--beige-dark);
+    border-radius: 4px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 1rem; position: relative;
+    border: 1px solid var(--beige-darker);
+  }
+  .hero-graphic svg { opacity: 0.5; }
+  .hero-graphic .hg-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--text-light);
+    letter-spacing: 1px;
+  }
+  .hero-tag {
+    position: absolute; top: -12px; right: -12px;
+    background: var(--red); color: white;
+    width: 72px; height: 72px; border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 500; line-height: 1.3;
+    text-align: center; letter-spacing: 0.3px;
+  }
+  .hero-tag strong { font-size: 1.1rem; font-weight: 700; }
+
+  /* STRIP */
+  .strip {
+    background: var(--red);
+    padding: 0.75rem 0; overflow: hidden;
+  }
+  .strip-inner {
+    display: flex; gap: 3rem;
+    animation: scroll-strip 20s linear infinite;
+    white-space: nowrap;
+  }
+  .strip span {
+    font-size: 0.8rem; letter-spacing: 2px; color: white;
+    text-transform: uppercase; font-weight: 500;
+    flex-shrink: 0;
+  }
+  .strip span::before { content: '✦  '; }
+  @keyframes scroll-strip {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    text-align: center; padding: 3.5rem 2rem 2rem;
+  }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--red); font-weight: 500; margin-bottom: 0.6rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--text-dark);
+  }
+  .section-header p {
+    color: var(--text-mid); margin-top: 0.6rem; font-size: 0.95rem;
+  }
+  .divider {
+    width: 48px; height: 3px; background: var(--red);
+    margin: 1rem auto 0; border-radius: 2px;
+  }
+
+  /* CATEGORIES */
+  .categories {
+    padding: 2rem 3rem 4rem;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem;
+  }
+  .cat-card {
+    background: var(--white);
+    border: 1px solid var(--beige-darker);
+    border-radius: 4px; padding: 2rem 1.5rem;
+    text-align: center; cursor: pointer;
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .cat-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--red); transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+  .cat-card:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(192,57,43,0.12); }
+  .cat-card:hover::before { transform: scaleX(1); }
+  .cat-icon {
+    width: 56px; height: 56px; background: var(--red-faint);
+    border-radius: 50%; margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+  }
+  .cat-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--text-dark); margin-bottom: 0.3rem;
+  }
+  .cat-card p { font-size: 0.82rem; color: var(--text-light); }
+
+  /* PRODUCTS SECTION */
+  .products-section {
+    background: var(--white);
+    padding: 1rem 3rem 4rem;
+  }
+  .filter-tabs {
+    display: flex; gap: 0.5rem; justify-content: center;
+    margin-bottom: 2.5rem; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 0.45rem 1.2rem;
+    border: 1px solid var(--beige-darker);
+    background: var(--beige); border-radius: 2px;
+    font-size: 0.82rem; font-weight: 500; cursor: pointer;
+    color: var(--text-mid); letter-spacing: 0.3px;
+    transition: all 0.2s;
+  }
+  .tab.active, .tab:hover {
+    background: var(--red); border-color: var(--red); color: white;
+  }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .product-card {
+    border: 1px solid var(--beige-darker);
+    border-radius: 4px; overflow: hidden;
+    transition: all 0.25s; background: var(--beige);
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(192,57,43,0.13); }
+  .product-img {
+    height: 220px; background: var(--beige-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative; overflow: hidden;
+  }
+  .product-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(192,57,43,0); transition: background 0.25s;
+  }
+  .product-card:hover .product-img::after { background: rgba(192,57,43,0.06); }
+  .badge-new {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--red); color: white;
+    font-size: 0.68rem; padding: 0.2rem 0.55rem;
+    border-radius: 2px; font-weight: 500; letter-spacing: 0.5px;
+    text-transform: uppercase; z-index: 1;
+  }
+  .badge-sale {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--text-dark); color: white;
+    font-size: 0.68rem; padding: 0.2rem 0.55rem;
+    border-radius: 2px; font-weight: 500; letter-spacing: 0.5px;
+    text-transform: uppercase; z-index: 1;
+  }
+  .product-info { padding: 1rem 1.1rem 1.2rem; }
+  .product-cat {
+    font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--red); font-weight: 500; margin-bottom: 0.3rem;
+  }
+  .product-info h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--text-dark); margin-bottom: 0.5rem;
+  }
+  .product-price {
+    display: flex; align-items: baseline; gap: 0.5rem;
+  }
+  .price { font-size: 1.1rem; font-weight: 600; color: var(--red); }
+  .price-old { font-size: 0.85rem; color: var(--text-light); text-decoration: line-through; }
+  .btn-order {
+    display: block; width: 100%;
+    margin-top: 0.9rem;
+    background: transparent; border: 1.5px solid var(--red);
+    color: var(--red); padding: 0.55rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+    font-weight: 500; cursor: pointer; letter-spacing: 0.5px;
+    text-transform: uppercase; border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn-order:hover { background: var(--red); color: white; }
+
+  /* BANNER */
+  .promo-banner {
+    background: var(--text-dark);
+    padding: 4rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+    align-items: center;
+  }
+  .promo-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; color: white; line-height: 1.2;
+  }
+  .promo-banner h2 em { color: var(--red-light); font-style: normal; }
+  .promo-banner p { color: #a08878; margin-top: 1rem; line-height: 1.7; }
+  .promo-right { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .promo-right a {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--red); color: white;
+    padding: 0.9rem 2rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.5px; transition: background 0.2s;
+  }
+  .promo-right a:hover { background: var(--red-dark); }
+  .promo-features { display: flex; gap: 2rem; margin-top: 0.5rem; }
+  .pf { text-align: center; }
+  .pf-num { font-size: 2rem; font-weight: 700; color: var(--red-light); font-family: 'Playfair Display', serif; }
+  .pf-label { font-size: 0.78rem; color: #a08878; letter-spacing: 0.5px; }
+
+  /* HOW TO ORDER */
+  .how-to {
+    padding: 0 3rem 4rem;
+  }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 1rem; }
+  .step {
+    background: var(--white); border: 1px solid var(--beige-darker);
+    border-radius: 4px; padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.8rem;
+  }
+  .step-num {
+    width: 36px; height: 36px; background: var(--red);
+    color: white; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700;
+  }
+  .step h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--text-dark); }
+  .step p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* CONTACT / FOOTER */
+  footer {
+    background: var(--text-dark);
+    padding: 3.5rem 4rem 2rem;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem; padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+    color: white; margin-bottom: 0.8rem;
+  }
+  .footer-logo span { color: var(--red-light); }
+  .footer-desc { color: #a08878; font-size: 0.88rem; line-height: 1.7; }
+  .contact-items { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.2rem; }
+  .contact-item {
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .contact-icon {
+    width: 36px; height: 36px; background: rgba(192,57,43,0.2);
+    border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item a, .contact-item span {
+    color: #d0b8aa; font-size: 0.88rem; text-decoration: none; transition: color 0.2s;
+  }
+  .contact-item a:hover { color: white; }
+  footer h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: white; margin-bottom: 1.2rem;
+  }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  footer ul a { color: #a08878; font-size: 0.88rem; text-decoration: none; transition: color 0.2s; }
+  footer ul a:hover { color: var(--red-light); }
+  .footer-bottom {
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { color: #5a4a3f; font-size: 0.8rem; }
+  .social-links { display: flex; gap: 0.7rem; }
+  .social-btn {
+    width: 34px; height: 34px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    color: #a08878; font-size: 1rem; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .social-btn:hover { border-color: var(--red-light); color: var(--red-light); }
+
+  /* WHATSAPP FLOAT */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: #25d366; color: white;
+    width: 58px; height: 58px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: pulse-wa 3s ease-in-out infinite;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.55); }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 28px rgba(37,211,102,0.65); }
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,0.55); align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white); border-radius: 6px;
+    padding: 2.5rem; width: 90%; max-width: 480px;
+    position: relative;
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--text-dark); margin-bottom: 0.4rem;
+  }
+  .modal p { font-size: 0.88rem; color: var(--text-mid); margin-bottom: 1.5rem; line-height: 1.6; }
+  .modal-product-name {
+    background: var(--red-faint); color: var(--red);
+    padding: 0.5rem 0.8rem; border-radius: 3px;
+    font-size: 0.9rem; font-weight: 500; margin-bottom: 1.2rem;
+    display: block;
+  }
+  .modal input, .modal textarea {
+    width: 100%; border: 1px solid var(--beige-darker);
+    background: var(--beige); border-radius: 3px;
+    padding: 0.7rem 0.9rem; font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; color: var(--text-dark);
+    margin-bottom: 0.8rem; outline: none; resize: vertical;
+    transition: border-color 0.2s;
+  }
+  .modal input:focus, .modal textarea:focus { border-color: var(--red); }
+  .modal-actions { display: flex; gap: 0.8rem; }
+  .btn-wa {
+    flex: 1; background: #25d366; color: white;
+    border: none; padding: 0.8rem; border-radius: 3px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .btn-wa:hover { background: #1ebe5d; }
+  .btn-cancel {
+    background: transparent; border: 1px solid var(--beige-darker);
+    color: var(--text-mid); padding: 0.8rem 1.2rem;
+    border-radius: 3px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-cancel:hover { border-color: var(--text-mid); color: var(--text-dark); }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; font-size: 1.3rem;
+    cursor: pointer; color: var(--text-light); line-height: 1;
+    width: 30px; height: 30px; display: flex; align-items: center; justify-content: center;
+    border-radius: 3px; transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--beige); color: var(--text-dark); }
+
+  /* HIDDEN */
+  .product-cat-data { display: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    .hero::after { display: none; }
+    .hero-image-area { display: none; }
+    .categories { grid-template-columns: repeat(2, 1fr); padding: 1.5rem; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .promo-banner { grid-template-columns: 1fr; padding: 3rem 2rem; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">addi<span>Shop</span></div>
+  <ul class="nav-links">
+    <li><a href="#categorias">Categorías</a></li>
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#como-pedir">Cómo pedir</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="scrollTo('#productos')">Ver catálogo</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Nueva temporada disponible</div>
+    <h1>Moda que<br><em>te define</em>,<br>a tu estilo.</h1>
+    <p>Descubre nuestra colección de ropa para mujer, hombre y niños. Calidad premium, precios accesibles. Pide directo por WhatsApp.</p>
+    <div class="hero-actions">
+      <a href="#productos" class="btn-primary">Ver productos</a>
+      <a href="#como-pedir" class="btn-secondary">¿Cómo pedir?</a>
+    </div>
+  </div>
+  <div class="hero-image-area">
+    <div class="hero-graphic">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <path d="M20 20 L40 10 L60 20 L60 50 L40 60 L20 50 Z" stroke="#c0392b" stroke-width="2" fill="none"/>
+        <path d="M40 10 L40 60" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="3,3"/>
+        <circle cx="40" cy="35" r="8" stroke="#c0392b" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span class="hg-label">addiShop</span>
+      <div class="hero-tag"><strong>✦</strong>Envío<br>rápido</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>Ropa para mujer</span>
+    <span>Ropa para hombre</span>
+    <span>Moda infantil</span>
+    <span>Accesorios</span>
+    <span>Envío por WhatsApp</span>
+    <span>Nuevas llegadas</span>
+    <span>Ropa para mujer</span>
+    <span>Ropa para hombre</span>
+    <span>Moda infantil</span>
+    <span>Accesorios</span>
+    <span>Envío por WhatsApp</span>
+    <span>Nuevas llegadas</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categorias">
+  <div class="section-header">
+    <p class="section-label">Explora nuestras categorías</p>
+    <h2>¿Qué estás buscando?</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="categories">
+    <div class="cat-card" onclick="filterProducts('mujer')">
+      <div class="cat-icon">👗</div>
+      <h3>Mujer</h3>
+      <p>Vestidos, blusas, pantalones y más</p>
+    </div>
+    <div class="cat-card" onclick="filterProducts('hombre')">
+      <div class="cat-icon">👔</div>
+      <h3>Hombre</h3>
+      <p>Camisas, pantalones, outfits casuales</p>
+    </div>
+    <div class="cat-card" onclick="filterProducts('niños')">
+      <div class="cat-icon">🧒</div>
+      <h3>Niños</h3>
+      <p>Ropa cómoda y divertida para los pequeños</p>
+    </div>
+    <div class="cat-card" onclick="filterProducts('accesorios')">
+      <div class="cat-icon">👜</div>
+      <h3>Accesorios</h3>
+      <p>Bolsos, cinturones, gorras y más</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="productos">
+  <div class="section-header">
+    <p class="section-label">Catálogo</p>
+    <h2>Nuestros Productos</h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="filter-tabs">
+    <button class="tab active" onclick="filterProducts('todos', this)">Todos</button>
+    <button class="tab" onclick="filterProducts('mujer', this)">Mujer</button>
+    <button class="tab" onclick="filterProducts('hombre', this)">Hombre</button>
+    <button class="tab" onclick="filterProducts('niños', this)">Niños</button>
+    <button class="tab" onclick="filterProducts('accesorios', this)">Accesorios</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <!-- MUJER -->
+    <div class="product-card" data-category="mujer">
+      <div class="product-img">👗<span class="badge-new">Nuevo</span></div>
+      <div class="product-info">
+        <div class="product-cat">Mujer</div>
+        <h4>Vestido Floral Verano</h4>
+        <div class="product-price">
+          <span class="price">$350</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Vestido Floral Verano', '$350', 'Mujer')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="mujer">
+      <div class="product-img">👚<span class="badge-sale">Oferta</span></div>
+      <div class="product-info">
+        <div class="product-cat">Mujer</div>
+        <h4>Blusa Casual Estampada</h4>
+        <div class="product-price">
+          <span class="price">$220</span>
+          <span class="price-old">$280</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Blusa Casual Estampada', '$220', 'Mujer')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="mujer">
+      <div class="product-img">👖</div>
+      <div class="product-info">
+        <div class="product-cat">Mujer</div>
+        <h4>Pantalón Mom Fit</h4>
+        <div class="product-price">
+          <span class="price">$390</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Pantalón Mom Fit', '$390', 'Mujer')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="mujer">
+      <div class="product-img">🧥<span class="badge-new">Nuevo</span></div>
+      <div class="product-info">
+        <div class="product-cat">Mujer</div>
+        <h4>Cardigan Suave Otoño</h4>
+        <div class="product-price">
+          <span class="price">$460</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Cardigan Suave Otoño', '$460', 'Mujer')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- HOMBRE -->
+    <div class="product-card" data-category="hombre">
+      <div class="product-img">👔<span class="badge-new">Nuevo</span></div>
+      <div class="product-info">
+        <div class="product-cat">Hombre</div>
+        <h4>Camisa Oxford Slim</h4>
+        <div class="product-price">
+          <span class="price">$320</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Camisa Oxford Slim', '$320', 'Hombre')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="hombre">
+      <div class="product-img">👖<span class="badge-sale">Oferta</span></div>
+      <div class="product-info">
+        <div class="product-cat">Hombre</div>
+        <h4>Jogger Urban Style</h4>
+        <div class="product-price">
+          <span class="price">$280</span>
+          <span class="price-old">$350</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Jogger Urban Style', '$280', 'Hombre')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="hombre">
+      <div class="product-img">🧢</div>
+      <div class="product-info">
+        <div class="product-cat">Hombre</div>
+        <h4>Polo Clásico Bordado</h4>
+        <div class="product-price">
+          <span class="price">$240</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Polo Clásico Bordado', '$240', 'Hombre')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="hombre">
+      <div class="product-img">🧥</div>
+      <div class="product-info">
+        <div class="product-cat">Hombre</div>
+        <h4>Chaqueta Ligera Sport</h4>
+        <div class="product-price">
+          <span class="price">$520</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Chaqueta Ligera Sport', '$520', 'Hombre')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- NIÑOS -->
+    <div class="product-card" data-category="niños">
+      <div class="product-img">👕<span class="badge-new">Nuevo</span></div>
+      <div class="product-info">
+        <div class="product-cat">Niños</div>
+        <h4>Conjunto Casual Niño</h4>
+        <div class="product-price">
+          <span class="price">$290</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Conjunto Casual Niño', '$290', 'Niños')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="niños">
+      <div class="product-img">👗<span class="badge-sale">Oferta</span></div>
+      <div class="product-info">
+        <div class="product-cat">Niños</div>
+        <h4>Vestido Niña Festivo</h4>
+        <div class="product-price">
+          <span class="price">$260</span>
+          <span class="price-old">$320</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Vestido Niña Festivo', '$260', 'Niños')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="niños">
+      <div class="product-img">🧒</div>
+      <div class="product-info">
+        <div class="product-cat">Niños</div>
+        <h4>Pants Deportivo Infantil</h4>
+        <div class="product-price">
+          <span class="price">$210</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Pants Deportivo Infantil', '$210', 'Niños')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="niños">
+      <div class="product-img">🧢</div>
+      <div class="product-info">
+        <div class="product-cat">Niños</div>
+        <h4>Set Bebé 0-2 años</h4>
+        <div class="product-price">
+          <span class="price">$180</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Set Bebé 0-2 años', '$180', 'Niños')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- ACCESORIOS -->
+    <div class="product-card" data-category="accesorios">
+      <div class="product-img">👜<span class="badge-new">Nuevo</span></div>
+      <div class="product-info">
+        <div class="product-cat">Accesorios</div>
+        <h4>Bolso Bandolera Mujer</h4>
+        <div class="product-price">
+          <span class="price">$380</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Bolso Bandolera Mujer', '$380', 'Accesorios')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="accesorios">
+      <div class="product-img">🧣</div>
+      <div class="product-info">
+        <div class="product-cat">Accesorios</div>
+        <h4>Cinturón Piel Clásico</h4>
+        <div class="product-price">
+          <span class="price">$150</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Cinturón Piel Clásico', '$150', 'Accesorios')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="accesorios">
+      <div class="product-img">🕶️<span class="badge-sale">Oferta</span></div>
+      <div class="product-info">
+        <div class="product-cat">Accesorios</div>
+        <h4>Lentes de Sol Moda</h4>
+        <div class="product-price">
+          <span class="price">$120</span>
+          <span class="price-old">$160</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Lentes de Sol Moda', '$120', 'Accesorios')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="accesorios">
+      <div class="product-img">🎒</div>
+      <div class="product-info">
+        <div class="product-cat">Accesorios</div>
+        <h4>Mochila Casual Urban</h4>
+        <div class="product-price">
+          <span class="price">$290</span>
+        </div>
+        <button class="btn-order" onclick="openOrder('Mochila Casual Urban', '$290', 'Accesorios')">Pedir por WhatsApp</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner">
+  <div>
+    <h2>Pide fácil y rápido por <em>WhatsApp</em></h2>
+    <p>Sin complicaciones, sin formularios largos. Elige tu producto, escríbenos y nosotros nos encargamos del resto. Atención personalizada para cada cliente.</p>
+  </div>
+  <div class="promo-right">
+    <a href="https://wa.me/528999605702?text=Hola%20addiShop!%20Me%20interesa%20hacer%20un%20pedido." target="_blank">
+      📲 &nbsp; Escribir al WhatsApp ahora
+    </a>
+    <div class="promo-features">
+      <div class="pf">
+        <div class="pf-num">100+</div>
+        <div class="pf-label">Productos</div>
+      </div>
+      <div class="pf">
+        <div class="pf-num">4</div>
+        <div class="pf-label">Categorías</div>
+      </div>
+      <div class="pf">
+        <div class="pf-num">★4.9</div>
+        <div class="pf-label">Calificación</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section id="como-pedir">
+  <div class="section-header">
+    <p class="section-label">Proceso de compra</p>
+    <h2>¿Cómo hacer un pedido?</h2>
+    <div class="divider"></div>
+    <p>Es muy sencillo, en 4 pasos tienes tu ropa</p>
+  </div>
+  <div class="how-to">
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Elige tu producto</h4>
+        <p>Explora nuestro catálogo y selecciona la ropa que te guste. Anota el nombre, talla y color deseado.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Contáctanos</h4>
+        <p>Escríbenos por WhatsApp al <strong>899 960 5702</strong> o al correo <strong>adispez01@gmail.com</strong> con tu pedido.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Confirmamos y acordamos</h4>
+        <p>Te confirmamos disponibilidad, te damos el total y acordamos la forma de entrega más conveniente.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>¡Recibe tu ropa!</h4>
+        <p>Coordinamos la entrega y recibes tu pedido. ¡Así de fácil comprar en addiShop!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contacto">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">addi<span>Shop</span></div>
+      <p class="footer-desc">Tu tienda de ropa de confianza. Ofrecemos moda para toda la familia con variedad, calidad y la mejor atención personalizada. Pide directo y recibe en la comodidad de tu hogar.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <a href="https://wa.me/528999605702" target="_blank">WhatsApp: 899 960 5702</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <a href="mailto:adispez01@gmail.com">adispez01@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h4>Categorías</h4>
+      <ul>
+        <li><a href="#" onclick="filterProducts('mujer')">Ropa Mujer</a></li>
+        <li><a href="#" onclick="filterProducts('hombre')">Ropa Hombre</a></li>
+        <li><a href="#" onclick="filterProducts('niños')">Ropa Niños</a></li>
+        <li><a href="#" onclick="filterProducts('accesorios')">Accesorios</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Información</h4>
+      <ul>
+        <li><a href="#como-pedir">Cómo pedir</a></li>
+        <li><a href="#productos">Catálogo completo</a></li>
+        <li><a href="mailto:adispez01@gmail.com">Contacto</a></li>
+        <li><a href="https://wa.me/528999605702" target="_blank">WhatsApp directo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 addiShop — Todos los derechos reservados</p>
+    <div class="social-links">
+      <a href="https://wa.me/528999605702" class="social-btn" target="_blank">📱</a>
+      <a href="mailto:adispez01@gmail.com" class="social-btn">✉️</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/528999605702?text=Hola%20addiShop!%20Me%20interesa%20un%20pedido." class="wa-float" target="_blank" title="Pedir por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="white">
+    <path d="M14 2C7.373 2 2 7.373 2 14c0 2.085.548 4.04 1.504 5.738L2 26l6.44-1.486A11.94 11.94 0 0014 26c6.627 0 12-5.373 12-12S20.627 2 14 2zm0 22a9.96 9.96 0 01-5.073-1.38l-.364-.216-3.82.882.91-3.716-.237-.383A9.958 9.958 0 014 14c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm5.47-7.39c-.3-.15-1.773-.875-2.048-.975-.274-.1-.474-.15-.674.15-.2.3-.773.975-.948 1.175-.174.2-.349.224-.648.075-.3-.15-1.264-.465-2.407-1.485-.89-.793-1.49-1.772-1.664-2.072-.175-.3-.018-.462.13-.61.134-.132.3-.349.449-.523.15-.175.2-.3.3-.499.1-.2.05-.374-.025-.524-.075-.15-.674-1.622-.923-2.22-.243-.583-.49-.504-.674-.513-.175-.009-.374-.012-.574-.012s-.524.074-.799.374c-.274.3-1.047 1.022-1.047 2.494s1.072 2.893 1.222 3.093c.15.2 2.11 3.22 5.11 4.514.714.308 1.271.492 1.704.63.717.227 1.37.195 1.886.118.575-.086 1.773-.724 2.023-1.423.25-.7.25-1.3.175-1.423-.075-.125-.274-.2-.574-.35z"/>
+  </svg>
+</a>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Hacer pedido</h3>
+    <p>Completa tus datos y te enviaremos al WhatsApp de addiShop para confirmar tu pedido.</p>
+    <span class="modal-product-name" id="modalProductName">Producto seleccionado</span>
+    <input type="text" id="clientName" placeholder="Tu nombre completo" />
+    <input type="text" id="clientSize" placeholder="Talla (S, M, L, XL, etc.)" />
+    <input type="text" id="clientColor" placeholder="Color preferido (opcional)" />
+    <div class="modal-actions">
+      <button class="btn-wa" onclick="sendWhatsApp()">📲 Enviar por WhatsApp</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentProduct = '';
+
+  function scrollTo(selector) {
+    document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function filterProducts(cat, btn) {
+    const cards = document.querySelectorAll('.product-card');
+    cards.forEach(c => {
+      if (cat === 'todos' || c.dataset.category === cat) {
+        c.style.display = '';
+      } else {
+        c.style.display = 'none';
+      }
+    });
+    if (btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    document.getElementById('productos')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function openOrder(name, price, cat) {
+    currentProduct = `${name} (${price}) - Categoría: ${cat}`;
+    document.getElementById('modalProductName').textContent = `${name} — ${price}`;
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientSize').value = '';
+    document.getElementById('clientColor').value = '';
+    document.getElementById('orderModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('orderModal').classList.remove('open');
+  }
+
+  function sendWhatsApp() {
+    const name = document.getElementById('clientName').value.trim() || 'Sin nombre';
+    const size = document.getElementById('clientSize').value.trim() || 'Sin especificar';
+    const color = document.getElementById('clientColor').value.trim() || 'Sin especificar';
+    const msg = `¡Hola addiShop! 👋\n\nQuiero hacer un pedido:\n🛍️ Producto: ${currentProduct}\n👤 Nombre: ${name}\n📏 Talla: ${size}\n🎨 Color: ${color}\n\n¿Tienen disponibilidad?`;
+    const url = `https://wa.me/528999605702?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+    closeModal();
+  }
+
+  document.getElementById('orderModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
